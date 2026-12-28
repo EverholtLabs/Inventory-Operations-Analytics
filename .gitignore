@@ -1,0 +1,6 @@
+*
+!.gitignore
+!README.md
+!build.py
+!test_demo.py
+!Inventory-Operations.xlsx
