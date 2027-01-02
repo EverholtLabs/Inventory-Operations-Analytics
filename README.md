@@ -1,21 +1,31 @@
 # Inventory Operations Analytics
 
-**Active development** · [Development journal and interactive example](https://labs.builtbyeverholt.com/inventory-operations-analytics/)
+**Two shelves. 72 items each. Same 12 minutes of counting. Why did one take 10 minutes longer?**
 
-Two shelves hold 72 items each. Both take 12 minutes to count. Why does one take 14 minutes to finish and the other 24?
+I built this Excel time study to separate counting time from the work around it. In this example, reviewing discrepancies accounts for eight extra minutes and waiting accounts for two. Paperwork takes the same time on both shelves.
 
-This Excel model uses six fictional sections of an art supply shop. All quantities and times were invented for the demonstration. No workplace data, observed performance, or savings claims are included.
+[Try the interactive model](https://labs.builtbyeverholt.com/inventory-operations-analytics/) · [Open the Excel workbook](./Inventory-Operations.xlsx) · [View the Python generator](./build.py) · [See the tests](./test_demo.py)
 
-## Try the workbook
+All six sessions use invented data from a fictional art supply shop. The results illustrate how the model works. They make no claims about workplace performance or savings.
 
-[Download the Excel example](./Inventory-Operations.xlsx) and open it in Excel. Compare Watercolors with Brushes. Change the blue review time in E9 from 8 to 4 minutes. Check the calculated results in green.
+## Where the time went
 
-| Section | Items | Count | Review | Paperwork | Waiting | Total |
+| Section | Items | Counting | Review | Paperwork | Waiting | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Watercolors | 72 | 12 | 0 | 2 | 0 | 14 min |
-| Brushes | 72 | 12 | 8 | 2 | 2 | 24 min |
+| Watercolors | 72 | 12 min | 0 min | 2 min | 0 min | 14 min |
+| Brushes | 72 | 12 min | 8 min | 2 min | 2 min | 24 min |
 
-Both examples have the same counting pace of 360 items per hour. The shorter review changes the total for Brushes to 20 minutes. Overall throughput for that section goes from 180 to 216 items per hour. This is a hypothetical comparison. The model cannot tell whether a shorter review would preserve accuracy.
+Both shelves have a counting pace of **360 items per hour**. Across all six sessions, 420 items take 70 minutes to count and 106 minutes to finish. Including 16 minutes of review, 11 of paperwork and 9 of waiting brings the overall rate to **238 items per hour**, rounded.
+
+## Test a change
+
+1. Open the interactive model or download the workbook and open the **Count study** sheet.
+2. Change the Brushes review time from **8 to 4 minutes** using the slider or cell **E9**.
+3. Compare the total time and overall rate. In Excel, check **H9** and **I9**.
+
+The model now shows 20 minutes for Brushes and 216 items per hour, up from 180. Counting pace stays the same.
+
+**Would I shorten the review?** First I'd compare how many errors each approach catches. A faster review could leave more mistakes in the inventory.
 
 ## Method
 
